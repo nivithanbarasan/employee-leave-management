@@ -1,3 +1,4 @@
+
 package com.example.demo.leave.controller;
 
 import com.example.demo.leave.entity.Employee;
@@ -12,12 +13,16 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.HashMap;
 import java.util.Map;
-import org.springframework.security.crypto.password.PasswordEncoder;
-import java.util.Map;
 
 @RestController
 @RequestMapping("/api/auth")
-@CrossOrigin(origins = "http://localhost:5173", allowCredentials = "true")
+@CrossOrigin(
+    origins = {
+        "http://localhost:5173",
+        "https://employee-leave-management-4-ai0j.onrender.com"
+    },
+    allowCredentials = "true"
+)
 public class AuthController {
 
     private final EmployeeRepository employeeRepository;
@@ -52,8 +57,6 @@ public class AuthController {
         session.setAttribute("employeeId", employee.getId());
         session.setAttribute("role", employee.getRole());
 
-        session.setAttribute("employeeId", employee.getId());
-        session.setAttribute("role", employee.getRole());
         return ResponseEntity.ok(Map.of(
                 "token", "",
                 "user", user
@@ -83,7 +86,8 @@ public class AuthController {
                 "user", getUserDetails(employee)
         ));
     }
- // Employee Account Activation
+
+    // Employee Account Activation
     @PostMapping("/activate")
     public ResponseEntity<?> activateAccount(
             @RequestBody Map<String, String> request) {
@@ -128,6 +132,7 @@ public class AuthController {
                 Map.of("message", "Account activated successfully. You can now login.")
         );
     }
+
     // Logout
     @PostMapping("/logout")
     public ResponseEntity<?> logout(HttpSession session) {

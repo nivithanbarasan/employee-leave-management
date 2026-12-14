@@ -24,7 +24,13 @@ import java.util.Set;
 
 @RestController
 @RequestMapping("/api/employee/leaves")
-@CrossOrigin(origins = "http://localhost:5173", allowCredentials = "true")
+@CrossOrigin(
+    origins = {
+        "http://localhost:5173",
+        "https://employee-leave-management-4-ai0j.onrender.com"
+    },
+    allowCredentials = "true"
+)
 public class LeaveController {
 
     private final EmployeeRepository employeeRepository;

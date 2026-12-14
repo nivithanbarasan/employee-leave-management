@@ -23,7 +23,13 @@ import java.util.Locale;
 
 @RestController
 @RequestMapping("/api/admin")
-@CrossOrigin(origins = "http://localhost:5173", allowCredentials = "true")
+@CrossOrigin(
+    origins = {
+        "http://localhost:5173",
+        "https://employee-leave-management-4-ai0j.onrender.com"
+    },
+    allowCredentials = "true"
+)
 public class AdminController {
 
     private final EmployeeRepository employeeRepository;
