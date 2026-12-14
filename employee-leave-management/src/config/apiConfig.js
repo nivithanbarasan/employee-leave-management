@@ -5,7 +5,7 @@
  */
 export const API_BASE_URL =
   import.meta.env.VITE_API_BASE_URL?.replace(/\/+$/, '') ||
-  'http://localhost:8080/api';
+  'https://employee-leave-management-3-lgqh.onrender.com/api';
 
 export const API_TIMEOUT_MS = 15000;
 
@@ -33,3 +33,4 @@ export const API_ENDPOINTS = {
     LEAVE_CALENDAR: '/admin/leaves/calendar',
   },
 };
+
