@@ -28,8 +28,10 @@ public class AuthController {
     private final EmployeeRepository employeeRepository;
     private final PasswordEncoder passwordEncoder;
 
-    public AuthController(EmployeeRepository employeeRepository,
-                          PasswordEncoder passwordEncoder) {
+    public AuthController(
+            EmployeeRepository employeeRepository,
+            PasswordEncoder passwordEncoder) {
+
         this.employeeRepository = employeeRepository;
         this.passwordEncoder = passwordEncoder;
     }
@@ -43,19 +45,27 @@ public class AuthController {
         String email = request.get("email");
         String password = request.get("password");
 
-        Employee employee = employeeRepository.findByEmail(email)
+        if (email == null || password == null) {
+            return ResponseEntity.badRequest()
+                    .body(Map.of("message", "Email and password are required"));
+        }
+
+        Employee employee = employeeRepository.findByEmail(email.trim())
                 .orElse(null);
 
-        if (employee == null ||
-                !passwordEncoder.matches(password, employee.getPassword())) {
+        if (employee == null
+                || employee.getPassword() == null
+                || !passwordEncoder.matches(password, employee.getPassword())) {
+
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
                     .body(Map.of("message", "Invalid email or password"));
         }
 
-        Map<String, Object> user = getUserDetails(employee);
-
+        // Store logged-in employee details in session
         session.setAttribute("employeeId", employee.getId());
         session.setAttribute("role", employee.getRole());
+
+        Map<String, Object> user = getUserDetails(employee);
 
         return ResponseEntity.ok(Map.of(
                 "token", "",
@@ -97,13 +107,15 @@ public class AuthController {
 
         if (token == null || token.isBlank()
                 || password == null || password.isBlank()) {
+
             return ResponseEntity.badRequest()
                     .body(Map.of("message", "Token and password are required"));
         }
 
         if (password.length() < 8) {
             return ResponseEntity.badRequest()
-                    .body(Map.of("message", "Password must contain at least 8 characters"));
+                    .body(Map.of("message",
+                            "Password must contain at least 8 characters"));
         }
 
         Employee employee = employeeRepository.findAll()
@@ -129,7 +141,8 @@ public class AuthController {
         employeeRepository.save(employee);
 
         return ResponseEntity.ok(
-                Map.of("message", "Account activated successfully. You can now login.")
+                Map.of("message",
+                        "Account activated successfully. You can now login.")
         );
     }
 
@@ -144,6 +157,7 @@ public class AuthController {
         );
     }
 
+    // Common User Details
     private Map<String, Object> getUserDetails(Employee employee) {
 
         Map<String, Object> user = new HashMap<>();
