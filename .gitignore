@@ -1,0 +1,5 @@
+MySQLBackup/Data/
+MySQLBackup/**/*.dblwr
+MySQLBackup/**/*.ibd
+MySQLBackup/**/*.ibdata*
+MySQLBackup/**/*.logemployee-leave-management/.env
